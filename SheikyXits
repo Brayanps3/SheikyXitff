@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sheikyx7</title>
+
+<style>
+body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.box {
+    background: #111;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 90%;
+    max-width: 360px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: none;
+    font-size: 15px;
+}
+
+.valor {
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.pix {
+    display: none;
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px dashed #fff;
+    text-align: center;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #fff;
+    color: #000;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body onload="mostrarPix()">
+
+<div class="box">
+    <h1>SHEIKYX7</h1>
+
+    <label>Produto</label>
+    <select id="produto" onchange="atualizarValor()">
+        <option value="Sensi" data-valor="5">Sensi</option>
+        <option value="Xit Permanente (iOS IPA)" data-valor="35">
+            Xit Permanente (iOS IPA)
+        </option>
+    </select>
+
+    <div class="valor" id="valor">Valor: R$ 5,00</div>
+
+    <label>Nome completo</label>
+    <input id="nome" placeholder="Digite seu nome completo">
+
+    <label>Forma de pagamento</label>
+    <select id="pagamento" onchange="mostrarPix()">
+        <option value="Pix" selected>Pix</option>
+        <option value="WhatsApp">WhatsApp</option>
+    </select>
+
+    <div class="pix" id="pixBox">
+        <strong>Chave PIX:</strong><br>
+        bryansupercell34@gmail.com
+        <p>Após o Pix, envie o comprovante no WhatsApp.</p>
+    </div>
+
+    <button onclick="finalizarPedido()">FINALIZAR PEDIDO</button>
+</div>
+
+<script>
+function atualizarValor() {
+    const produto = document.getElementById("produto");
+    const valor = produto.options[produto.selectedIndex].dataset.valor;
+    document.getElementById("valor").innerText =
+        "Valor: R$ " + valor + ",00";
+}
+
+function mostrarPix() {
+    const pagamento = document.getElementById("pagamento").value;
+    document.getElementById("pixBox").style.display =
+        pagamento === "Pix" ? "block" : "none";
+}
+
+function finalizarPedido() {
+    const nome = document.getElementById("nome").value;
+    if (!nome) {
+        alert("Digite o nome completo");
+        return;
+    }
+
+    const produtoSelect = document.getElementById("produto");
+    const produto = produtoSelect.value;
+    const valor = produtoSelect.options[produtoSelect.selectedIndex].dataset.valor;
+    const pagamento = document.getElementById("pagamento").value;
+
+    const numeroWhats = "54996491635";
+    const mensagem =
+        "Pedido SHEIKYX7\n\n" +
+        "Produto: " + produto + "\n" +
+        "Valor: R$ " + valor + ",00\n" +
+        "Nome: " + nome + "\n" +
+        "Pagamento: " + pagamento + "\n\n" +
+        "Vou enviar o comprovante.";
+
+    window.open(
+        "https://wa.me/" + numeroWhats + "?text=" + encodeURIComponent(mensagem),
+        "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
